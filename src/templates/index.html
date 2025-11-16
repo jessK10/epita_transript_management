@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPITA EduPortal - Home</title>
+
+    <!-- Chart.js CDN link for creating various charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+
+    <!-- Bootstrap CDN link for CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
+        rel="stylesheet" 
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" 
+        crossorigin="anonymous">
+
+    <!-- Link to Custom CSS files -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/index.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/navbar.css') }}">
+</head>
+<body>
+    <!-- Including the common navbar -->
+    {% include 'navbar.html' %}
+
+    <div class="main-home-container">
+        <!-- Left container for data tables -->
+        <div class="left-main-cont">
+            <!-- Upper container for Active Population Table -->
+            <div class="left-upper-cont">
+                <div class="left-main-cont-title">
+                    <h3 id="tableTitle">Active Population</h3>
+                </div>
+                <input type="text" id="filterInputActivePopulation" placeholder="Filter by Program" onkeyup="filterTable('filterInputActivePopulation', 'activePopulationTable')">
+                <div class="left-cont-data-table">
+                    <table id="activePopulationTable">
+                        <thead>
+                          <tr>
+                            <th onclick="sortTable('activePopulationTable', 0)">Program</th>
+                            <th onclick="sortTable('activePopulationTable', 1)">Season</th>
+                            <th onclick="sortTable('activePopulationTable', 2)">Year</th>
+                            <th onclick="sortTable('activePopulationTable', 3)">Count</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {% for row in students %}
+                              <tr>
+                                <td>{{ row[0] }}</td>
+                                <td>{{ row[1] }}</td>
+                                <td>{{ row[2] }}</td>
+                                <td id="clickableLink">
+                                    <a href="{{ url_for('studentPopulationDetailsRoute_bp.viewStudentPopulationDetails', 
+                    program=row[0], 
+                    season=row[1], 
+                    year=row[2]) }}">
+    {{ row[3] }} <!-- Example: This could be a count or other relevant data -->
+</a>
+
+                                </td>
+                              </tr>
+                          {% endfor %}
+                      </tbody>
+                      </table>
+                </div>
+            </div>
+            <!-- Lower container for Overall Attendance Table -->
+            <div class="left-lower-cont">
+                <div class="left-main-cont-title">
+                    <h3 id="tableTitle">Overall Attendance</h3>
+                </div>
+                <input type="text" id="filterInputAttendance" placeholder="Filter by Program" onkeyup="filterTable('filterInputAttendance', 'attendanceTable')">
+                <div class="left-cont-data-table">
+                    <table id="attendanceTable">
+                        <thead>
+                          <tr>
+                            <th onclick="sortTable('attendanceTable', 0)">Program</th>
+                            <th onclick="sortTable('attendanceTable', 1)">Season</th>
+                            <th onclick="sortTable('attendanceTable', 2)">Year</th>
+                            <th onclick="sortTable('attendanceTable', 3)">Percentage</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {% for row in attendance %}
+                              <tr>
+                                <td>{{ row[0] }}</td>
+                                <td>{{ row[1] }}</td>
+                                <td>{{ row[2] }}</td>
+                                <td>{{ row[3] }} %</td>
+                              </tr>
+                          {% endfor %}
+                      </tbody>
+                      </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right container for Data charts -->
+        <div class="right-main-cont">
+            <div class="right-upper-cont">
+                <h4>Population Chart</h4>
+                <canvas id="donutChart" width="300" height="300"></canvas>
+                <div id="donutChartData" data-donut-chart="{{ donut_chart_data_json }}"></div>
+                <!-- Include the main JavaScript file -->
+                <script src="{{ url_for('static', filename='js/populationDonutChart.js') }}"></script>
+                
+            </div>
+            <div class="right-lower-cont">
+                <h4>Attendance Chart</h4>
+                <!-- Canvas element for the bar chart -->
+                <canvas id="barChart"></canvas>
+                <div id="barChartData" data-bar-chart="{{ bar_chart_data_json }}"></div>
+                <!-- Include the main JavaScript file for the bar chart -->
+                <script src="{{ url_for('static', filename='js/attendanceBarChart.js') }}"></script>
+            </div>
+        </div>
+    </div>
+    {% include 'footer.html' %}
+
+    <a href="{{ url_for('logout') }}">Logout</a>
+</body>
+
+<!-- Bootstrap CDN link for JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" 
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" 
+    crossorigin="anonymous">
+    
+</script>
+
+
+
+
+</html>

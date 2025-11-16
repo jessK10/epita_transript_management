@@ -1,0 +1,140 @@
+/* = = = Google fonts link = = = */
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+
+body{ background-color: white; }
+
+a{ color: rgb(16, 15, 15); }
+/* = = = = = Navbar = = = = = */
+.navbar-links{ color: black; }
+
+
+/* = = = = = Main Container = = = = = */
+.populationDetails-main-cont, .coursesDetails-main-cont{
+    display: flex;
+    position: relative;
+    bottom: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: max-content;
+    width: 85%;
+    margin-inline: auto;
+    margin-block-start: 3rem;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+
+/* = = = = = PDF content = = = = = */
+#pdfContainer{
+    display: flex;
+    width: 100%;
+    gap: 1rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+
+/* = = = = = Data Table = = = = =  */
+#dataTable{ color: black; }
+#tableTitle{ color: black; }
+td, th{
+    color: black;
+    padding-block: .5rem;
+}
+
+
+/* = = = = = Export button = = = = = */
+#exportPdfButton{
+    padding: .5rem 1rem;
+    background: transparent;
+    border-radius: 8px;
+    color: black;
+    border: 2px solid rgba(255, 99, 132, 1);
+    transition: .5s ease;
+    cursor: pointer;
+    font-size: 14px;
+}
+#exportPdfButton:hover{
+    color: white;
+    background-color: rgb(133, 99, 154);
+    transform: scale(1.05);
+}
+
+.remove-btn {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.remove-btn:hover {
+    background-color: #ff1a1a;
+}
+
+/* = = = = = Add Button = = = = = */
+.top-buttons a button {
+    padding: 0.5rem 1rem;
+    font-size: 16px;
+    color: white;
+    background-color: #28a745; /* Green button */
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+}
+
+.top-buttons a button:hover {
+    background-color: #218838; /* Darker green on hover */
+}
+
+/* = = = = = Search Form = = = = = */
+.top-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.top-buttons form {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.top-buttons input[type="text"] {
+    padding: 0.5rem 1rem;
+    font-size: 16px;
+    border: 2px solid rgba(255, 99, 132, 0.6);
+    border-radius: 8px;
+    margin-right: 1rem;
+    width: 250px; /* Adjust width as needed */
+    outline: none;
+}
+
+.top-buttons input[type="text"]:focus {
+    border-color: rgba(255, 99, 132, 1);
+    box-shadow: 0 0 5px rgba(255, 99, 132, 0.5);
+}
+
+/* = = = = = Search Button = = = = = */
+.top-buttons button[type="submit"] {
+    padding: 0.5rem 1rem;
+    font-size: 16px;
+    color: white;
+    background-color: rgba(255, 99, 132, 1);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.top-buttons button[type="submit"]:hover {
+    background-color: rgb(133, 99, 154);
+}

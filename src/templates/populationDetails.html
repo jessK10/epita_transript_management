@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPITA EduPortal - Population Details</title>
+
+    <!-- Link to Custom CSS files -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/index.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/navbar.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/populationDetails.css') }}">
+
+    <!-- Add this script tag to include html2pdf.js -->
+    <script src="https://raw.githack.com/eKoopmans/html2pdf/master/dist/html2pdf.bundle.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <!-- Including the common navbar -->
+    {% include 'navbar.html' %}
+
+    <div class="populationDetails-main-cont">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flashes">
+                {% for category, message in messages %}
+                    <li class="{{ category }}">{{ message }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+      <div class="top-buttons">
+         <!-- Add Search Form -->
+    <form method="GET" action="{{ url_for('studentPopulationDetailsRoute_bp.viewStudentPopulationDetails') }}">
+      <input type="hidden" name="program" value="{{ enrolledProgram }}">
+      <input type="hidden" name="season" value="{{ enrolledSeason }}">
+      <input type="hidden" name="year" value="{{ enrolledYear }}">
+      <input type="text" name="search" placeholder="Search by Name or Email" />
+      <button type="submit">Search</button>
+  </form>
+
+  <!-- Add New Student Button -->
+  <a href="{{ url_for('studentPopulationDetailsRoute_bp.show_add_student_form') }}">
+    <button type="button">Add</button>
+</a>
+
+</a>
+
+</div>
+
+        <div class="left-cont-data-table" id="pdfContainer">
+            <h3 id="tableTitle">Details of Students enrolled in {{ enrolledProgram }} {{ enrolledSeason }} {{ enrolledYear }}</h3>
+            <table id="dataTable">
+                <thead>
+                  <tr>
+                    <th>Student FirstName</th>
+                    <th>Student LastName</th>
+                    <th>Student Email</th>
+                    <th>Enrollment Program</th>
+                    <th>Enrollment Season</th>
+                    <th>Enrollment Year</th>
+                    <th>No. Of Courses Passed</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for student in studentPopulationData %}
+                      <tr>
+                        <td>{{ student.Student_FirstName }}</td>
+                        <td>{{ student.Student_LastName }}</td>
+                        <td>{{ student.Student_Email }}</td>
+                        <td>{{ student.Program_Enrolled }}</td>
+                        <td>{{ student.Program_Season }}</td>
+                        <td>{{ student.Enrollment_Year }}</td>
+                        <td>
+                          <!-- Making the number of courses passed clickable -->
+                          <a href="{{ url_for('studentCoursesDetailsRoute_bp.viewStudentCoursesDetails', email=student.Student_Email) }}">
+                              {{ student.No_of_Courses_Passed }}
+                          </a>
+                        </td>
+                        <td>
+                          <form action="{{ url_for('studentPopulationDetailsRoute_bp.remove_student') }}" method="POST" onsubmit="return confirm('Are you sure you want to remove this student?');">
+                            
+                            <input type="hidden" name="student_email" value="{{ student.Student_Email }}">
+                            <input type="hidden" name="program" value="{{ enrolledProgram }}">
+                            <input type="hidden" name="season" value="{{ enrolledSeason }}">
+                            <input type="hidden" name="year" value="{{ enrolledYear }}">
+                            <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                          </form>
+                        </td>
+                      </tr>
+{% endfor %}
+
+              </tbody>
+              </table>
+        </div>
+        <button id="exportPdfButton" type="button">Export as PDF</button>
+    </div>
+    {% include 'footer.html' %}
+<!--for removing the student-->
+    <script>
+      function removeStudent(email) {
+          if (confirm("Are you sure you want to remove this student?")) {
+              $.ajax({
+                  url: 'remove_student.php',
+                  method: 'POST',
+                  data: { email: email },
+                  dataType: 'json',
+                  success: function(response) {
+                      if (response.success) {
+                          alert(response.message);
+                          location.reload(); // Reload the page to reflect changes
+                      } else {
+                          alert("Failed to remove student. Please try again.");
+                      }
+                  },
+                  error: function() {
+                      alert("An error occurred. Please try again.");
+                  }
+              });
+          }
+      }
+      </script>
+</body>
+<script src="{{ url_for('static', filename='js/pdfConverter.js') }}"></script>
+</html>

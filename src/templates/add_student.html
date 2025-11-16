@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/addStudent.css') }}">
+</head>
+<body>
+    <!-- Including the common navbar -->
+    {% include 'navbar.html' %}
+
+    <div class="add-student-form">
+        <h2>Add New Student</h2>
+        <form action="{{ url_for('studentPopulationDetailsRoute_bp.addStudentRoute') }}" method="POST">
+            
+            <input type="text" name="first_name" placeholder="First Name" required>
+            <input type="text" name="last_name" placeholder="Last Name" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="text" name="program" placeholder="Program" required>
+            <input type="text" name="season" placeholder="Season" required>
+            <input type="text" name="year" placeholder="Year" required>
+            <button type="submit">Add Student</button>
+        </form>
+    </div>
+
+    {% include 'footer.html' %}
+</body>
+</html>

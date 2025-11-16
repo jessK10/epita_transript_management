@@ -1,0 +1,35 @@
+.navbar{
+    width: 95vw;
+    height: max-content;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: .3rem auto;
+    padding-inline: .2rem;
+    color: aliceblue;
+}
+
+.navbar-logo{
+    font-family: "Poppins", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: rgba(255, 99, 132, 1);
+}
+
+.navbar-links-cont{
+    width: auto;
+    height: auto;
+}
+
+.navbar-links{
+    text-decoration: none;
+    color: aliceblue;
+    font-family: "Poppins", sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-inline: 0.3rem;
+}
+
+.navbar-links:hover{
+    color: rgba(255, 99, 132, 1);
+}

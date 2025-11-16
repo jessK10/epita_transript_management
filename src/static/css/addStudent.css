@@ -1,0 +1,65 @@
+/* = = = = = Add Student Form = = = = = */
+.add-student-form {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #f9f9f9;
+}
+
+.add-student-form h2 {
+    margin-bottom: 1rem;
+    color: #333;
+    font-size: 24px;
+    text-align: center;
+}
+
+.add-student-form .form-group {
+    margin-bottom: 1rem;
+}
+
+.add-student-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.add-student-form input[type="text"],
+.add-student-form input[type="email"],
+.add-student-form input[type="number"],
+.add-student-form select {
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.add-student-form input[type="text"]:focus,
+.add-student-form input[type="email"]:focus,
+.add-student-form input[type="number"]:focus,
+.add-student-form select:focus {
+    border-color: rgba(255, 99, 132, 1);
+    box-shadow: 0 0 5px rgba(255, 99, 132, 0.5);
+}
+
+.add-student-form button[type="submit"] {
+    padding: 0.75rem 1.5rem;
+    font-size: 16px;
+    color: white;
+    background-color: rgba(255, 99, 132, 1);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: block;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.add-student-form button[type="submit"]:hover {
+    background-color: rgb(133, 99, 154);
+}

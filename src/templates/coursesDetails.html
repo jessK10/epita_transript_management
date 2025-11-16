@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPITA EduPortal - Course Details</title>
+
+    <!-- Link to Custom CSS files -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/index.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/navbar.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/populationDetails.css') }}">
+
+    <!-- Add this script tag to include html2pdf.js -->
+    <script src="https://raw.githack.com/eKoopmans/html2pdf/master/dist/html2pdf.bundle.js"></script>
+</head>
+<body>
+    <!-- Including the common navbar -->
+    {% include 'navbar.html' %}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="flash-message {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+    <div class="coursesDetails-main-cont">
+        <div class="top-buttons">
+            <!-- Add Search Form -->
+            <form method="GET" action="{{ url_for('studentCoursesDetailsRoute_bp.viewStudentCoursesDetails') }}">
+
+                <input type="text" name="search" placeholder="Search by Course Code or Name" />
+                <button type="submit">Search</button>
+            </form>
+
+            <!-- Add New Course Button -->
+            <a href="{{ url_for('studentCoursesDetailsRoute_bp.add_course', email=studentEmail) }}">
+                <button type="button">Add</button>
+            </a>
+            
+        </div>
+
+        <div class="left-cont-data-table" id="pdfContainer">
+            <h3 id="tableTitle">Course Details of {{ studentEmail }}</h3>
+            <table id="dataTable">
+                <thead>
+                  <tr>
+                    <th>Course Code</th>
+                    <th>Course Name</th>
+                    <th>Course Description</th>
+                    <th>Exam Type</th>
+                    <th>Exam Score</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for row in studentCoursesData %}
+                      <tr>
+                        <td>{{ row[0] }}</td>
+                        <td>{{ row[1] }}</td>
+                        <td>{{ row[2] }}</td>
+                        <td>{{ row[3] }}</td>
+                        <td>{{ row[4] }}</td>
+                      </tr>
+                  {% endfor %}
+              </tbody>
+              </table>
+        </div>
+        <button id="exportPdfButton" type="button">Export as PDF</button>
+    </div>
+    {% include 'footer.html' %}
+</body>
+<script src="{{ url_for('static', filename='js/pdfConverter.js') }}"></script>
+</html>

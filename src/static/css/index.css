@@ -1,0 +1,152 @@
+/* = = = Google fonts link = = = */
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --white: #ffffff;
+    --aliceBlue: #f0f8ff;
+    --space-blue-darker: #131e41;
+    --steel-blue-lighter: rgb(70, 130, 180, 0.5);
+}
+
+a{
+    text-decoration: none;
+    color: var(--aliceBlue);
+}
+a:hover{
+    color: rgba(255, 99, 132, 1);
+}
+
+body{
+    background-color: var(--space-blue-darker);
+    overflow: none;
+}
+
+.main-home-container{
+    width: 95vw;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: auto;
+}
+
+
+/* = = = = = For Tables Container = = = = = */
+.left-main-cont{
+    width: 48%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.left-upper-cont, .left-lower-cont{
+    width: 100%;
+    height: 49%;
+}
+
+.left-main-cont-title{
+    width: 98%;
+    height: auto;
+    margin: auto;
+    margin-bottom: .3rem;
+}
+
+.left-main-cont-title-link{
+    font-family: "Poppins", sans-serif;
+    text-decoration: none;
+    font-size: 1.1rem;
+    color: aliceblue;
+}
+
+.left-cont-data-table{
+    width: 98%;
+    height: auto;
+    margin: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    height: max-content;
+}
+td, th {
+    border: 1px solid var(--steel-blue-lighter);
+    padding: .2rem;
+    text-align: center;
+    font-family: "Roboto", sans-serif;
+    color: var(--white);
+}
+
+th{ 
+    background-color: var(--steel-blue-lighter); 
+    letter-spacing: .1rem; 
+    font-size: 14px;
+    padding: .3rem;
+    font-weight: 550;
+}
+
+tr td{
+    font-size: .75rem;
+}
+
+#tableTitle{
+    font-family: "Poppins", sans-serif;
+    text-decoration: none;
+    font-size: 1.1rem;
+    color: aliceblue;
+}
+/* = = = = = For Charts Container = = = = = */
+.right-main-cont{
+    width: 48%;
+    height: 98%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.right-upper-cont, .right-lower-cont{
+    width: 100%;
+    height: 49%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.right-lower-cont > h4, .right-upper-cont > h4{
+    color: aliceblue;
+    font-size: .9rem;
+    align-self: flex-start;
+    font-weight: 600;
+    font-family: "Poppins", sans-serif;
+}
+
+.right-upper-cont > div { display: none; }
+
+
+.footer{
+    position: fixed;
+    bottom: 0;
+    left: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: max-content;
+    width: max-content;
+}
+.footer-text{
+    font-family: "Poppins", sans-serif;
+    color: rgba(255, 99, 132, 1);
+    font-size: 10px;
+    font-weight: 400;
+}
